@@ -1,8 +1,8 @@
-import * as Yup from 'yup';
-import User from '../models/User.js';
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken'
+import jwt from 'jsonwebtoken';
+import * as Yup from 'yup';
 import authConfig from '../../config/auth.js';
+import User from '../models/User.js';
 
 class SessionController {
   async store(req, res) {
@@ -17,14 +17,12 @@ class SessionController {
     });
 
     const emailOrPasswordIncorrect = () => {
-      return res.status(400).json({ error: "Email or password incorrect" });
-    }
-    
+      return res.status(400).json({ error: 'Email ou senha incorretos' });
+    };
 
     if (!isValid) {
-      emailOrPasswordIncorrect();
+      return emailOrPasswordIncorrect();
     }
-
 
     const { email, password } = req.body;
 
@@ -35,7 +33,7 @@ class SessionController {
     });
 
     if (!existingUser) {
-      emailOrPasswordIncorrect();
+      return emailOrPasswordIncorrect();
     }
 
     const isPasswordCorrect = await bcrypt.compare(
@@ -44,21 +42,28 @@ class SessionController {
     );
 
     if (!isPasswordCorrect) {
-      emailOrPasswordIncorrect();
+      return emailOrPasswordIncorrect();
     }
 
-    const token = jwt.sign({ id: existingUser.id, admin: existingUser.admin, name: existingUser.name }, authConfig.secret, {
-      expiresIn: authConfig.expiresIn
-    })
+    const token = jwt.sign(
+      {
+        id: existingUser.id,
+        admin: existingUser.admin,
+        name: existingUser.name,
+      },
+      authConfig.secret,
+      {
+        expiresIn: authConfig.expiresIn,
+      },
+    );
 
-
-    return res.status(200).json({ 
+    return res.status(200).json({
       id: existingUser.id,
       name: existingUser.name,
       email: existingUser.email,
       admin: existingUser.admin,
       token,
-     });
+    });
   }
 }
 

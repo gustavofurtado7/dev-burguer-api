@@ -1,6 +1,5 @@
 import * as Yup from "yup";
 import Category from "../models/Category.js";
-import { response } from "express";
 
 class CategoryController {
   async store(req, res) {
@@ -62,7 +61,7 @@ class CategoryController {
     });
 
     if (existingCategory) {
-      return response.status(400).json({ error: "Category already exists" });
+      return res.status(400).json({ error: "Category already exists" });
     }
 
     await Category.update(

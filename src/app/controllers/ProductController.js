@@ -1,6 +1,6 @@
 import * as Yup from "yup";
-import Product from "./../models/Product.js";
 import Category from "./../models/Category.js";
+import Product from "./../models/Product.js";
 
 class ProductController {
   async store(req, res) {
@@ -11,13 +11,14 @@ class ProductController {
       offer: Yup.boolean(),
     });
 
+    let validatedData;
     try {
-      schema.validateSync(req.body, { abortEarly: false, strict: true });
+      validatedData = schema.validateSync(req.body, { abortEarly: false });
     } catch (error) {
       return res.status(400).json({ error: error.errors });
     }
 
-    const { name, price, category_id, offer } = req.body;
+    const { name, price, category_id, offer } = validatedData;
     const { filename } = req.file;
 
     const newProduct = await Product.create({
@@ -39,13 +40,14 @@ class ProductController {
       offer: Yup.boolean(),
     });
 
+    let validatedData;
     try {
-      schema.validateSync(req.body, { abortEarly: false, strict: true });
+      validatedData = schema.validateSync(req.body, { abortEarly: false });
     } catch (error) {
       return res.status(400).json({ error: error.errors });
     }
 
-    const { name, price, category_id, offer } = req.body;
+    const { name, price, category_id, offer } = validatedData;
     const { id } = req.params;
 
     let path;
