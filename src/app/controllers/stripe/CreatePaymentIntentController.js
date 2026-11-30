@@ -16,7 +16,7 @@ class CreatePaymentIntentController {
         .min(1)
         .required()
         .of(
-          Yup.object({
+          Yup.object().shape({
             id: Yup.number().required(),
             quantity: Yup.number().integer().min(1).required(),
             price: Yup.number().required(),
