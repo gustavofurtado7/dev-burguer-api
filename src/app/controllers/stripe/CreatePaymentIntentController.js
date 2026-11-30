@@ -19,6 +19,7 @@ class CreatePaymentIntentController {
           Yup.object({
             id: Yup.number().required(),
             quantity: Yup.number().integer().min(1).required(),
+            price: Yup.number().required(),
           }),
         ),
     });
